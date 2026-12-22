@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: safety_signals
+    description: Disproportionality statistics per ingredient and reaction. Hypotheses, not conclusions.
+    data_tests: [{unique_combination: {arguments: {columns: [ingredient, reaction]}}}]
+  - name: signal_validation
+    description: Reference pairs and whether the data flags them.
+  - name: emerging_signals
+    description: Pairs reported much more in the last four quarters than before.
+  - name: data_funnel
+    description: How many reports remain after each cleaning step.
+  - name: drug_name_quality
+    description: How each drug name was resolved.
+
+unit_tests:
+  - name: treated_condition_is_not_a_signal
+    model: safety_signals
+    given:
+      - input: ref('fct_drug_reaction')
+        rows: [{ingredient: x, reaction: Migraine, cases: 50, serious_cases: 1, death_cases: 0,
+                ingredient_cases: 100, reaction_cases: 60, all_cases: 1000}]
+      - input: ref('dim_reaction')
+        rows: [{reaction: Migraine, category: clinical, is_clinical: true}]
+      - input: source('raw', 'indication_counts')
+        rows: [{ingredient: x, indication: Migraine, cases: 80}]
+    expect:
+      rows: [{ingredient: x, is_disproportionate: true, is_treated_condition: true, is_signal: false}]

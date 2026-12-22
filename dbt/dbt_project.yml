@@ -1,0 +1,21 @@
+name: safety
+version: "1.0.0"
+config-version: 2
+profile: safety
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+macro-paths: [macros]
+
+models:
+  safety:
+    staging: {+materialized: view, +schema: staging}
+    core: {+materialized: table, +schema: core}
+    analytics: {+materialized: table, +schema: analytics}
+seeds:
+  safety: {+schema: reference}
+data_tests:
+  +store_failures: true
+  +schema: test_failures
+flags:
+  send_anonymous_usage_stats: false

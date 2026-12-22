@@ -1,0 +1,6 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables: [{name: pair_counts}, {name: ingredient_counts}, {name: reaction_counts}, {name: case_counts},
+             {name: indication_counts}, {name: funnel}, {name: drug_name_map}, {name: case_versions}, {name: cases}]

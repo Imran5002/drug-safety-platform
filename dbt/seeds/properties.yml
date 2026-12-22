@@ -1,0 +1,10 @@
+version: 2
+seeds:
+  - name: reference_pairs
+    description: >
+      Validation list, written before any signal was calculated. Known effects are reactions named on the
+      drug's label. The others pair the same kinds of drugs and reactions where no link is recognised.
+    data_tests: [{unique_combination: {arguments: {columns: [ingredient, reaction]}}}]
+  - name: not_a_reaction
+    description: Report terms that describe how a product was used, its quality or an outcome, not a side effect.
+    columns: [{name: reaction, data_tests: [unique, not_null]}]

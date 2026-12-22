@@ -1,0 +1,5 @@
+method,names_tested,answered_pct,correct_pct
+Learned names,1000,89.5,100.0
+RxNorm exact,1000,59.3,96.9
+"Learned, then exact (used)",1000,92.8,99.5
+RxNorm approximate (not used),1000,72.2,84.8

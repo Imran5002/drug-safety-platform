@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Safety Reports</title>
+<script src="chart.js"></script>
+<script src="data.js"></script>
+<style>
+:root{--ink:#191919;--muted:#666;--line:#e6e6e6;--blue:#257de0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:1000px;margin:auto;padding:32px 20px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px} h2{font-size:17px;margin:0 0 2px}
+p{margin:0;color:var(--muted);max-width:70ch}
+.note{color:var(--ink);background:#fff4e5;border-radius:8px;padding:12px 16px;margin:20px 0;max-width:none}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input{font:inherit;padding:8px 12px;width:min(100%,360px);border:1px solid #999;border-radius:6px}
+#msg{font-size:14px;min-height:21px;margin-top:4px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0;margin-bottom:28px;border-bottom:1px solid var(--line)}
+#stats b{display:block;font-size:28px;line-height:1.2} #stats span{font-size:14px;color:var(--muted)}
+section{margin-bottom:40px} section p{font-size:14px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(120px,250px) 1fr 150px;gap:14px;align-items:center;padding:5px 0;font-size:15px}
+.bar{position:relative;height:18px}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-left:1px dashed #999}
+.bar s{position:absolute;top:7px;height:4px;background:var(--blue);opacity:.35;border-radius:2px}
+.bar u{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--blue)}
+.num{font-size:14px;color:var(--muted);text-align:right}
+.axis{font-size:13px;color:var(--muted)} .axis .bar span{position:absolute;transform:translateX(-50%)}
+.box{height:240px;position:relative}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px} footer p{margin-bottom:8px;max-width:none} a{color:#1c5fb0}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;gap:2px 10px}.row .name{grid-column:1/3}.axis .name,.axis .num{display:none}.axis .bar{grid-column:1/2}}
+</style>
+</head>
+<body><main>
+<h1>Drug safety reports</h1><p id="intro"></p>
+<p class="note"><strong>These are reports, not proven side effects.</strong> Anyone can send one, and the drug may not be the cause.
+The numbers do not show how likely a reaction is. Do not start, stop or change a medicine because of this page. Ask a doctor or pharmacist.</p>
+<label for="drug">Active ingredient</label><input id="drug" list="list" autocomplete="off"><datalist id="list"></datalist><div id="msg" role="status"></div>
+<div id="stats"></div>
+<section><h2>Reactions reported more often than expected</h2>
+<p>Reporting odds ratio: how the odds of this reaction being reported compare with all other drugs. 1 means no difference. The pale line is the 95% interval. The best supported come first.</p>
+<div id="forest"></div></section>
+<section><h2>Reports per quarter</h2><p>Cases naming this ingredient as a suspect, by the date the FDA first received them.</p><div class="box"><canvas id="trend"></canvas></div></section>
+<footer><p id="valid"></p>
+<p>Source: U.S. Food and Drug Administration, FAERS/AEMS quarterly data. This project is not affiliated with or endorsed by the FDA.
+This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.</p></footer>
+</main>
+<script>
+const D=window.SAFETY,$=id=>document.getElementById(id),n=x=>x.toLocaleString('en');let chart;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('intro').textContent=`What was reported to the FDA for the ${D.drugs.length} most reported ingredients, from ${n(D.counted)} cases after removing old versions and duplicates.`;
+$('list').innerHTML=D.drugs.map(d=>`<option value="${esc(d.name)}">`).join('');
+const V=D.validation;
+$('valid').textContent=`Method check: ${V.known[0]} of ${V.known[1]} well-known side effects were flagged, and ${V.unrelated[0]} of ${V.unrelated[1]} unrelated pairs.`;
+Chart.defaults.color='#666';Chart.defaults.font.family='system-ui,sans-serif';Chart.defaults.animation=false;
+function show(d){
+  $('stats').innerHTML=[[n(d.cases),'cases naming it as a suspect'],[n(d.signals),'reactions reported more than expected'],[d.quarters.length?n(d.quarters.at(-1)):'0',`cases first received in ${D.quarters.at(-1)}`]]
+    .map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+  const hi=Math.max(10,...d.top.map(r=>r[4])),lo=.8,pos=v=>100*Math.log(Math.min(Math.max(v,lo),hi)/lo)/Math.log(hi/lo);
+  const ticks=[1,10,100,1000,10000].filter(t=>t<=hi);
+  $('forest').innerHTML=d.top.length?d.top.map(([r,c,o,l,h])=>`<div class="row"><span class="name">${esc(r)}</span><span class="bar"><i style="left:${pos(1)}%"></i><s style="left:${pos(l)}%;width:${pos(h)-pos(l)}%"></s><u style="left:${pos(o)}%"></u></span><span class="num">${o<10?o.toFixed(1):n(Math.round(o))} (${n(c)} cases)</span></div>`).join('')
+    +`<div class="row axis"><span class="name"></span><span class="bar">${ticks.map(t=>`<span style="left:${pos(t)}%">${n(t)}</span>`).join('')}</span><span class="num"></span></div>`
+    :'<p>No reaction passed the threshold with at least 10 cases.</p>';
+  chart?.destroy();
+  chart=new Chart($('trend'),{type:'bar',data:{labels:D.quarters,datasets:[{label:'Cases',data:d.quarters,backgroundColor:'#257de0',borderRadius:3}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#eee'},border:{display:false}}}}});
+}
+const find=q=>{q=q.trim().toLowerCase();return D.drugs.find(d=>d.name===q)};
+$('drug').addEventListener('input',e=>{const d=find(e.target.value);if(d){show(d);$('msg').textContent=''}});
+$('drug').addEventListener('change',e=>{if(!find(e.target.value))$('msg').textContent='Not among the ingredients listed here. Try the generic name, such as apixaban rather than Eliquis.'});
+$('drug').addEventListener('focus',e=>e.target.select());
+const first=find('apixaban')||D.drugs[0];$('drug').value=first.name;show(first);
+</script></body></html>

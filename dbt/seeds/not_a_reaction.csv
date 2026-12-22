@@ -1,0 +1,39 @@
+reaction,category
+Off label use,product use
+Drug ineffective,lack of effect
+Drug ineffective for unapproved indication,lack of effect
+Drug effect less than expected,lack of effect
+Therapeutic response decreased,lack of effect
+Therapeutic product effect incomplete,lack of effect
+Therapeutic product effect decreased,lack of effect
+Therapy non-responder,lack of effect
+Treatment failure,lack of effect
+No adverse event,no reaction
+Product dose omission issue,product use
+Product use in unapproved indication,product use
+Product use issue,product use
+Intentional product use issue,product use
+Intentional product misuse,product use
+Wrong technique in product usage process,product use
+Incorrect dose administered,product use
+Inappropriate schedule of product administration,product use
+Extra dose administered,product use
+Product storage error,product quality
+Product quality issue,product quality
+Device issue,product quality
+Device malfunction,product quality
+Therapy interrupted,product use
+Treatment noncompliance,product use
+Prescribed overdose,product use
+Prescribed underdose,product use
+Underdose,product use
+Hospitalisation,outcome
+Death,outcome
+Exposure during pregnancy,exposure
+Maternal exposure during pregnancy,exposure
+Accidental exposure to product,exposure
+Drug interaction,product use
+Concomitant disease aggravated,disease
+Disease progression,disease
+Malignant neoplasm progression,disease
+Condition aggravated,disease

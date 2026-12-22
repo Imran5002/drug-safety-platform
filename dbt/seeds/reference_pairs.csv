@@ -1,0 +1,100 @@
+ingredient,reaction,is_known_effect
+warfarin,International normalised ratio increased,true
+apixaban,Gastrointestinal haemorrhage,true
+rivaroxaban,Gastrointestinal haemorrhage,true
+clozapine,Neutropenia,true
+lisinopril,Angioedema,true
+atorvastatin,Rhabdomyolysis,true
+simvastatin,Rhabdomyolysis,true
+metformin,Lactic acidosis,true
+lamotrigine,Stevens-Johnson syndrome,true
+carbamazepine,Stevens-Johnson syndrome,true
+allopurinol,Drug reaction with eosinophilia and systemic symptoms,true
+semaglutide,Nausea,true
+tirzepatide,Nausea,true
+liraglutide,Pancreatitis,true
+empagliflozin,Diabetic ketoacidosis,true
+dapagliflozin,Diabetic ketoacidosis,true
+ciprofloxacin,Tendon rupture,true
+levofloxacin,Tendonitis,true
+amiodarone,Hyperthyroidism,true
+methotrexate,Pancytopenia,true
+pembrolizumab,Pneumonitis,true
+nivolumab,Colitis,true
+ipilimumab,Colitis,true
+oxaliplatin,Neuropathy peripheral,true
+paclitaxel,Neuropathy peripheral,true
+bortezomib,Neuropathy peripheral,true
+capecitabine,Palmar-plantar erythrodysaesthesia syndrome,true
+trastuzumab,Ejection fraction decreased,true
+denosumab,Osteonecrosis of jaw,true
+haloperidol,Neuroleptic malignant syndrome,true
+olanzapine,Weight increased,true
+aripiprazole,Akathisia,true
+sertraline,Serotonin syndrome,true
+tramadol,Seizure,true
+fentanyl,Respiratory depression,true
+dupilumab,Conjunctivitis,true
+tofacitinib,Herpes zoster,true
+adalimumab,Tuberculosis,true
+infliximab,Infusion related reaction,true
+finasteride,Erectile dysfunction,true
+varenicline,Abnormal dreams,true
+vancomycin,Acute kidney injury,true
+hydrochlorothiazide,Hyponatraemia,true
+spironolactone,Hyperkalaemia,true
+amlodipine,Oedema peripheral,true
+natalizumab,Progressive multifocal leukoencephalopathy,true
+fingolimod,Macular oedema,true
+montelukast,Nightmare,true
+semaglutide,Tendon rupture,false
+tirzepatide,Neutropenia,false
+liraglutide,Akathisia,false
+dupilumab,Rhabdomyolysis,false
+dupilumab,Lactic acidosis,false
+denosumab,Serotonin syndrome,false
+denosumab,Neuroleptic malignant syndrome,false
+finasteride,Neutropenia,false
+finasteride,Colitis,false
+lisinopril,Tendon rupture,false
+lisinopril,Palmar-plantar erythrodysaesthesia syndrome,false
+amlodipine,Osteonecrosis of jaw,false
+amlodipine,Akathisia,false
+atorvastatin,Infusion related reaction,false
+atorvastatin,Abnormal dreams,false
+simvastatin,Macular oedema,false
+metformin,Tendonitis,false
+metformin,Osteonecrosis of jaw,false
+warfarin,Akathisia,false
+warfarin,Neuroleptic malignant syndrome,false
+apixaban,Serotonin syndrome,false
+apixaban,Tendon rupture,false
+rivaroxaban,Neuroleptic malignant syndrome,false
+rivaroxaban,Akathisia,false
+empagliflozin,Colitis,false
+empagliflozin,Stevens-Johnson syndrome,false
+dapagliflozin,Tuberculosis,false
+montelukast,Lactic acidosis,false
+montelukast,Neuropathy peripheral,false
+sertraline,Osteonecrosis of jaw,false
+sertraline,Tuberculosis,false
+aripiprazole,Gastrointestinal haemorrhage,false
+aripiprazole,Pneumonitis,false
+haloperidol,Osteonecrosis of jaw,false
+varenicline,Neutropenia,false
+varenicline,Hyperkalaemia,false
+adalimumab,Serotonin syndrome,false
+adalimumab,Lactic acidosis,false
+tofacitinib,Akathisia,false
+tofacitinib,Hyponatraemia,false
+natalizumab,Tendon rupture,false
+fingolimod,Lactic acidosis,false
+hydrochlorothiazide,Palmar-plantar erythrodysaesthesia syndrome,false
+spironolactone,Tendon rupture,false
+pembrolizumab,Abnormal dreams,false
+nivolumab,Tendon rupture,false
+trastuzumab,Serotonin syndrome,false
+oxaliplatin,Akathisia,false
+capecitabine,Neuroleptic malignant syndrome,false
+fentanyl,Osteonecrosis of jaw,false
+tramadol,Macular oedema,false

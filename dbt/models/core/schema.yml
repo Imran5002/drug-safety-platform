@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_ingredient
+    description: Active ingredients after name resolution.
+    columns: [{name: ingredient, data_tests: [unique, not_null]}]
+  - name: dim_reaction
+    description: Reported terms, split into clinical reactions and everything else.
+    columns: [{name: reaction, data_tests: [unique, not_null]}]
+  - name: dim_case_version
+    description: Every version of every report with its validity period (SCD type 2).
+    data_tests: [{unique_combination: {arguments: {columns: [caseid, version]}}}]
+  - name: fct_case
+    description: One row per case at its latest version.
+    columns:
+      - {name: caseid, data_tests: [unique, not_null]}
+      - {name: age_years, data_tests: [{between: {arguments: {low: 0, high: 120}}}]}
+  - name: fct_drug_reaction
+    description: Case counts per ingredient and reaction, with the totals needed for the statistics.
+    data_tests: [{unique_combination: {arguments: {columns: [ingredient, reaction]}}}]
